@@ -1,0 +1,38 @@
+{
+  "name": "crystal-saga-desktop",
+  "productName": "Crystal Saga",
+  "version": "1.0.0",
+  "description": "Crystal Saga — Windows desktop build (DexronicGames)",
+  "author": { "name": "DexronicGames" },
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --publish never"
+  },
+  "devDependencies": {
+    "electron": "31.7.7",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "com.dexronic.crystalsaga",
+    "productName": "Crystal Saga",
+    "artifactName": "app-setup.${ext}",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "splash.html", "build/splash-logo.png", "package.json"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Crystal Saga",
+      "installerIcon": "build/icon.png",
+      "uninstallerIcon": "build/icon.png"
+    }
+  }
+}

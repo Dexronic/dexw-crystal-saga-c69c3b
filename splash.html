@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Crystal Saga</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        background: #0e0f14;
+        color: #eef0f7;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        -webkit-user-select: none;
+        overflow: hidden;
+      }
+      img {
+        width: 96px;
+        height: 96px;
+        object-fit: contain;
+        filter: drop-shadow(0 0 32px rgba(124, 92, 255, 0.45));
+      }
+      .name {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .bar {
+        width: 150px;
+        height: 2px;
+        border-radius: 999px;
+        background: #23262f;
+        overflow: hidden;
+      }
+      .bar span {
+        display: block;
+        height: 100%;
+        width: 40%;
+        border-radius: 999px;
+        background: #7c5cff;
+        animation: slide 1.2s ease-in-out infinite;
+      }
+      @keyframes slide {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(250%);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <img src="build/splash-logo.png" alt="" />
+    <p class="name">Crystal Saga</p>
+    <div class="bar"><span></span></div>
+  </body>
+</html>

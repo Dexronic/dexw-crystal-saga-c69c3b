@@ -1,0 +1,57 @@
+name: Build Windows installer
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Render the app icon and the splash logo from the logo
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          $ErrorActionPreference = "Stop"
+          function New-AppImage([string]$srcPath, [string]$outPath, [int]$size, [bool]$solid) {
+            $src = [System.Drawing.Image]::FromFile((Resolve-Path $srcPath).Path)
+            $bmp = New-Object System.Drawing.Bitmap($size, $size)
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+            if ($solid) { $g.Clear([System.Drawing.Color]::FromArgb(255, 14, 15, 20)) }
+            else { $g.Clear([System.Drawing.Color]::Transparent) }
+            $scale = [Math]::Min(($size * 0.86) / $src.Width, ($size * 0.86) / $src.Height)
+            $w = [int]($src.Width * $scale)
+            $h = [int]($src.Height * $scale)
+            $g.DrawImage($src, [int](($size - $w) / 2), [int](($size - $h) / 2), $w, $h)
+            $g.Dispose()
+            $bmp.Save($outPath, [System.Drawing.Imaging.ImageFormat]::Png)
+            $bmp.Dispose()
+            $src.Dispose()
+          }
+          New-AppImage "build/logo-src.png" "build/icon.png" 512 $true
+          New-AppImage "build/logo-src.png" "build/splash-logo.png" 512 $false
+
+      - name: Install the build tools
+        run: npm install --no-audit --no-fund
+
+      - name: Build the installer
+        run: npx electron-builder --win nsis --publish never
+
+      - name: Publish the installer
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Latest build
+          make_latest: true
+          files: dist/app-setup.exe
