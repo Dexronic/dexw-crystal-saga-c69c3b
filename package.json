@@ -30,9 +30,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Crystal Saga",
-      "installerIcon": "build/icon.png",
-      "uninstallerIcon": "build/icon.png"
+      "shortcutName": "Crystal Saga"
     }
   }
 }
